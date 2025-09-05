@@ -1,8 +1,47 @@
 // Operations Research Case Study - Fabrics and Fall Fashions
 // Ahmed Abdulla Alshehhi - ID 201411406
 
+// Remove UTM parameters from URL
+function removeUTMParameters() {
+    if (window.history && window.history.replaceState) {
+        const url = new URL(window.location);
+        const utmParams = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id', 'utm_source_platform', 'utm_creative_format', 'utm_marketing_tactic'];
+        
+        let hasUTMParams = false;
+        utmParams.forEach(param => {
+            if (url.searchParams.has(param)) {
+                url.searchParams.delete(param);
+                hasUTMParams = true;
+            }
+        });
+        
+        // Also remove other common tracking parameters
+        const trackingParams = [
+            'fbclid', 'gclid', 'ref', 'source', 'campaign', 'medium', 'content', 'term',
+            'mc_cid', 'mc_eid', 'hsCtaTracking', 'hsCtaTrackingId', 'hsCtaTrackingId',
+            'yclid', 'msclkid', 'trk', 'trk2', 'clickid', 'affiliate_id', 'partner_id',
+            'promo', 'promocode', 'discount', 'coupon', 'offer', 'deal', 'sale',
+            'utm_placement', 'utm_network', 'utm_device', 'utm_adgroup', 'utm_keyword'
+        ];
+        trackingParams.forEach(param => {
+            if (url.searchParams.has(param)) {
+                url.searchParams.delete(param);
+                hasUTMParams = true;
+            }
+        });
+        
+        // Update URL without UTM parameters
+        if (hasUTMParams) {
+            window.history.replaceState({}, document.title, url.pathname + url.search);
+        }
+    }
+}
+
 // Anti-copy protection
 document.addEventListener('DOMContentLoaded', function() {
+    // Remove UTM parameters from URL
+    removeUTMParameters();
+    
     // Disable right-click context menu
     document.addEventListener('contextmenu', function(e) {
         e.preventDefault();
