@@ -1,0 +1,65 @@
+Objective cell
+
+Use the “Total Contribution” cell in the Objective box
+
+Set to Max
+
+Variable cells
+
+Select both “Regular Qty” and “Sale Qty” columns for all items
+
+Add constraints
+
+Materials
+
+For each material row, set Usage ≤ Available
+
+Demand and policy
+
+VP regular ≤ 5,500
+
+VS regular ≤ 6,000
+
+CS regular ≤ 4,000
+
+SB regular ≤ 12,000
+
+SC_total_regular ≤ 15,000
+
+TW regular ≥ 4,200
+
+WB regular ≥ 3,000
+
+TS regular ≥ 2,800
+
+Make variables non-negative
+
+Select Simplex LP
+
+Scenarios
+
+(b) Base
+
+Velvet refundable = 1
+
+WB extra labor = 0
+
+Extra acetate yards = 0
+
+(c) No refund on velvet
+
+Velvet refundable = 0
+
+(e) WB harder to sew
+
+WB extra labor = 80
+
+(f) Extra acetate
+
+Extra acetate yards = 10000
+
+(g) November sale
+
+Sale price factor already 0.6
+
+Sale quantities are unlocked and will be chosen only if profitable
